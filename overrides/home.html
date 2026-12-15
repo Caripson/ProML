@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ProML — Prompt Markup Language</title>
+  <meta name="author" content="{{ config.site_author | e }}">
   <meta name="description" content="{{ config.site_description | e }}">
   <link rel="canonical" href="{{ page.canonical_url | e }}">
   <meta property="og:type" content="website">
@@ -117,7 +118,7 @@ proml lint test_prompts/sentiment_analysis.proml</code></pre>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span><strong>ProML</strong> <span class="footer-divider" aria-hidden="true">/</span> By Johan Caripson</span>
+      <span><strong>ProML</strong> <span class="footer-divider" aria-hidden="true">/</span> {{ config.copyright | e }}</span>
       <nav aria-label="Project links">
         <a href="{{ config.repo_url }}">Source</a>
         <a href="https://pypi.org/project/proml-cli/">PyPI</a>

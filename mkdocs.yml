@@ -1,7 +1,8 @@
 site_name: ProML (Prompt Markup Language)
 site_author: Johan Caripson
+copyright: "Credit: Johan Caripson"
 site_url: https://caripson.github.io/ProML/
-site_description: Structured, testable prompt modules for language models.
+site_description: ProML (Prompt Markup Language) lets you define typed inputs, validate model outputs, and run repeatable prompt tests in one versioned file.
 repo_url: https://github.com/Caripson/ProML
 repo_name: Caripson/ProML
 
