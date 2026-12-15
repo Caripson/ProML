@@ -1,11 +1,20 @@
 site_name: ProML (Prompt Markup Language)
 site_author: Johan Caripson
+site_url: https://caripson.github.io/ProML/
+site_description: Structured, testable prompt modules for language models.
+repo_url: https://github.com/Caripson/ProML
+repo_name: Caripson/ProML
 
 theme:
   name: material
+  custom_dir: overrides
+  palette:
+    primary: teal
+    accent: teal
 
 nav:
   - 'Home': 'index.md'
+  - 'Overview': 'overview.md'
   - 'Minimal Spec': 'minimal_spec.md'
   - 'CLI': 'cli.md'
   - 'Registry': 'registry.md'

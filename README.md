@@ -82,7 +82,7 @@ Published modules are tracked in `proml_registry.yaml` with integrity hashes and
 
 ## 📚 Documentation
 
-Browse the specification and principles in the [docs index](./docs/index.md). The minimal spec includes a formal EBNF grammar, block invariants, determinism tiers, policy semantics, pipelines, and testing requirements.
+Browse the [ProML website](https://caripson.github.io/ProML/) or the [documentation overview](./docs/overview.md). The minimal spec includes a formal EBNF grammar, block invariants, determinism tiers, policy semantics, pipelines, and testing requirements.
 
 ## 🔬 Tests
 

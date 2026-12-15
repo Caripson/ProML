@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProML — Prompt Markup Language</title>
+  <meta name="description" content="{{ config.site_description | e }}">
+  <link rel="canonical" href="{{ page.canonical_url | e }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ProML — Prompt Markup Language">
+  <meta property="og:description" content="{{ config.site_description | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  <meta property="og:image" content="{{ config.site_url }}assets/proml-pipeline.webp">
+  <meta name="theme-color" content="#f6f5ee">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="{{ 'assets/home.css' | url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="{{ './' | url }}" aria-label="ProML home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        ProML
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ 'overview/' | url }}">Docs</a>
+        <a href="{{ 'minimal_spec/' | url }}">Spec</a>
+        <a href="{{ config.repo_url }}" class="nav-github">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Prompt Markup Language</p>
+        <h1 id="hero-title">Prompts with<br><em>structure.</em></h1>
+        <p class="hero-description">Define typed inputs, validate model outputs, and test your prompts in a single versioned <code>.proml</code> file.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#get-started">Get started <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="{{ 'minimal_spec/' | url }}">Read the spec <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="{{ 'assets/proml-pipeline.webp' | url }}" width="1448" height="1086" fetchpriority="high"
+             alt="Amber signals pass through three translucent layers of rules and checkmarks, illustrating ProML’s prompt pipeline.">
+        <figcaption class="pipeline">
+          <span>Typed input</span><span aria-hidden="true">→</span>
+          <span>Prompt module</span><span aria-hidden="true">→</span>
+          <span>Validated output</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="wrap features" aria-labelledby="features-title">
+      <h2 id="features-title">From prompt to module</h2>
+      <div class="feature-grid">
+        <article class="feature">
+          <p class="block-label"><code>META · INPUT</code></p>
+          <h3>Define the interface</h3>
+          <p>Give every prompt an ID, a version, and typed inputs. Set model and execution parameters in a named profile.</p>
+          <a class="text-link" href="{{ 'minimal_spec/' | url }}">Language specification <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="feature">
+          <p class="block-label"><code>OUTPUT</code></p>
+          <h3>Validate the response</h3>
+          <p>Use JSON Schema to check the shape of a response. Add regex or grammar constraints for tighter control.</p>
+          <a class="text-link" href="{{ 'strict_io/' | url }}">Input and output contracts <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="feature">
+          <p class="block-label"><code>TEST</code></p>
+          <h3>Test expected behavior</h3>
+          <p>Keep cases next to the prompt. Run schema and value assertions against mock outputs from the CLI.</p>
+          <a class="text-link" href="{{ 'testability_verification/' | url }}">Testing and verification <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="quickstart" id="get-started" aria-labelledby="quickstart-title">
+      <div class="wrap quickstart-inner">
+        <div class="quickstart-copy">
+          <h2 id="quickstart-title">Try ProML locally</h2>
+          <p>Install the CLI, clone the examples, and check a sentiment-analysis prompt against the ProML specification.</p>
+          <pre class="install"><code>python3 -m pip install proml-cli
+git clone https://github.com/Caripson/ProML.git
+cd ProML
+proml lint test_prompts/sentiment_analysis.proml</code></pre>
+          <a class="text-link" href="{{ 'cli/' | url }}">Explore the CLI <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="example">
+          <figcaption><a href="{{ config.repo_url }}/blob/main/test_prompts/sentiment_analysis.proml">sentiment_analysis.proml</a><span>Excerpt</span></figcaption>
+          <pre><code><span class="syntax-block">META:</span>
+  id: <span class="syntax-value">com.example.sentiment</span>
+  version: <span class="syntax-value">1.0.0</span>
+  repro: <span class="syntax-value">strict</span>
+
+<span class="syntax-block">INPUT:</span>
+  comment: {type: <span class="syntax-value">string</span>}
+
+<span class="syntax-block">OUTPUT:</span>
+  json_schema:
+    $id: <span class="syntax-value">schema:com.example.sentiment:output</span>
+    version: <span class="syntax-value">'2024-05-01'</span>
+    schema:
+      type: <span class="syntax-value">object</span>
+      required: [sentiment]
+      properties:
+        sentiment:
+          enum: [<span class="syntax-value">positive, negative, neutral</span>]</code></pre>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>ProML</strong> <span class="footer-divider" aria-hidden="true">/</span> By Johan Caripson</span>
+      <nav aria-label="Project links">
+        <a href="{{ config.repo_url }}">Source</a>
+        <a href="https://pypi.org/project/proml-cli/">PyPI</a>
+        <a href="{{ config.repo_url }}/blob/main/LICENSE">MIT License</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
