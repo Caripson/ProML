@@ -7,6 +7,8 @@
   <meta name="author" content="{{ config.site_author | e }}">
   <meta name="description" content="{{ config.site_description | e }}">
   <link rel="canonical" href="{{ page.canonical_url | e }}">
+  <link rel="icon" href="{{ 'favicon.ico' | url }}" sizes="16x16 32x32 48x48" type="image/x-icon">
+  <link rel="icon" href="{{ config.theme.favicon | url }}" sizes="any" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ProML — Prompt Markup Language">
   <meta property="og:description" content="{{ config.site_description | e }}">

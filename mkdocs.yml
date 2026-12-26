@@ -9,6 +9,7 @@ repo_name: Caripson/ProML
 theme:
   name: material
   custom_dir: overrides
+  favicon: favicon.svg
   palette:
     primary: teal
     accent: teal
