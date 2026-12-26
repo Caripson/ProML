@@ -1,0 +1,8 @@
+{# Keep the repository link static. Material's source component would call
+   the GitHub API and cache star and fork counts in sessionStorage. #}
+<a class="md-source" href="{{ config.repo_url }}" title="{{ lang.t('source') }}">
+  <span class="md-source__icon md-icon">
+    {% include ".icons/" ~ (config.theme.icon.repo or "fontawesome/brands/git-alt") ~ ".svg" %}
+  </span>
+  <span class="md-source__repository">{{ config.repo_name }}</span>
+</a>
